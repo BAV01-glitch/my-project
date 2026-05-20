@@ -1,33 +1,13 @@
-#Inputing the operator functions
-def add(a,b):
-    return(a+b)
-def multiply(a,b):
-    return(a*b)
-def subtract(a,b):
-    return(a-b)
-def divide(a,b):
-    if b == 0:
-        return('infinity')
-    return(a/b)
-#For loop
+import random
+secret_number = random.randint(1,100)
+Attempt = 0
 while True:
-    Num_1 = input('NUMBER1(or type quit):')
-    if Num_1 == 'quit':
-        break
-    Num_2 = input('Number 2(or type quit):')
-    if Num_2 == 'quit':
-        break
-    a  = int(Num_1)
-    b = int(Num_2)
-    Operator = input('What operator are you using from +,*,-,/: ')
-    if Operator == '+':
-        result = add(a,b)
-    elif Operator == '-':
-        result = subtract(a,b)
-    elif Operator == '*':
-        result = multiply(a,b)
-    elif Operator == '/':
-        result = divide(a,b)    
+    guess = int(input('What\'s your guess:'))
+    Attempt+=1
+    if guess > secret_number:
+        print('Too high')
+    elif guess < secret_number:
+        print('Too low')
     else:
-        result = 'Invalid'
-    print(f'Your results: {result}')
+        print(f'Nice Try, You attemted {Attempt} times')
+        break
